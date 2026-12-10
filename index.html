@@ -1,298 +1,49 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="KEMJONES Installers - CCTV, electric fencing, access control, solar and digital security solutions in Kenya.">
-<title>KEMJONES Installers | Digital Solutions</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-<style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Montserrat,Arial,sans-serif;color:#171717;line-height:1.7}
-:root{--red:#e50918;--dark:#101010}
-.container{width:90%;max-width:1150px;margin:auto}
-header{background:white;position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px #0002}
-nav{height:80px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:28px;font-weight:900;color:#111}
-.logo span{color:var(--red)}
-.logo small{display:block;font-size:9px;letter-spacing:2px}
-.nav-links{display:flex;gap:25px;align-items:center}
-.nav-links a{text-decoration:none;color:#222;font-size:13px;font-weight:700}
-.nav-links a:hover{color:var(--red)}
-.menu-btn{display:none;font-size:28px;background:none;border:0}
-.btn{display:inline-block;background:var(--red);color:white;padding:13px 23px;border-radius:5px;text-decoration:none;font-size:13px;font-weight:800;margin:7px 5px 7px 0}
-.btn:hover{background:#b9000c}
-.hero{min-height:620px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#000e,#0007),url('https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1600&q=85') center/cover}
-.hero-content{max-width:700px}
-.tag{color:#ff424c;font-weight:800;letter-spacing:3px;font-size:12px}
-.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.15;margin:20px 0;font-weight:900}
-.hero h1 span{color:var(--red)}
-.hero p{color:#eee;margin-bottom:20px}
-section{padding:80px 0}
-.section-title{text-align:center;margin-bottom:40px}
-.section-title span{color:var(--red);font-size:12px;font-weight:900;letter-spacing:3px}
-.section-title h2{font-size:clamp(27px,4vw,40px);font-weight:900;margin:8px 0}
-.section-title p{color:#777}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.about-image{height:390px;border-radius:10px;background:url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=900&q=85') center/cover}
-.about h2{font-size:35px;line-height:1.2;margin:15px 0}
-.about h2 span{color:var(--red)}
-.about p{color:#666;margin:15px 0}
-.check{list-style:none}
-.check li{padding:6px 0;font-weight:600;font-size:14px}
-.check li:before{content:"✓";color:var(--red);margin-right:12px;font-weight:900}
-.services{background:#f5f5f5}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.service-card{background:white;padding:28px;border-radius:8px;border-bottom:4px solid transparent;transition:.3s}
-.service-card:hover{border-color:var(--red);transform:translateY(-5px);box-shadow:0 10px 25px #0001}
-.service-icon{font-size:35px}
-.service-card h3{font-size:17px;margin:10px 0}
-.service-card p{font-size:13px;color:#777}
-.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.project{height:260px;position:relative;border-radius:8px;overflow:hidden;background-size:cover;background-position:center}
-.project:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#000c)}
-.project h3{position:absolute;bottom:20px;left:22px;color:white;z-index:1}
-.why{background:#111;color:white}
-.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.why-card{padding:25px;border:1px solid #333;border-radius:8px}
-.why-card span{color:var(--red);font-size:27px}
-.why-card p{color:#aaa;font-size:13px}
-.coverage{background:var(--red);color:white;text-align:center}
-.coverage h2{font-size:35px}
-.coverage p{margin:15px 0}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.contact-info h2{font-size:30px}
-.contact-info p{color:#777}
-.contact-item{margin:23px 0}
-.contact-item strong{display:block}
-.contact-item small{color:#777}
-.contact-form{background:#f5f5f5;padding:28px;border-radius:8px}
-.contact-form h3{margin-bottom:20px}
-.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:14px;margin-bottom:14px;border:1px solid #ddd;border-radius:5px;font-family:inherit}
-.contact-form textarea{height:120px}
-.contact-form button{width:100%;border:0;cursor:pointer}
-footer{background:#090909;color:white;padding:45px 0 20px}
-.footer-content{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-footer p{color:#aaa;font-size:13px;margin:8px 0}
-footer a{color:white;text-decoration:none}
-.copyright{text-align:center;border-top:1px solid #333;margin-top:30px;padding-top:20px;font-size:12px}
-.whatsapp{position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;background:#20c76a;color:white;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:1000;box-shadow:0 5px 20px #0004}
-@media(max-width:800px){
-.menu-btn{display:block;cursor:pointer}
-.nav-links{display:none;position:absolute;top:80px;left:0;width:100%;background:white;padding:25px;flex-direction:column;align-items:flex-start}
-.nav-links.active{display:flex}
-.about-grid,.contact-grid{grid-template-columns:1fr}
-.service-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-.service-grid,.why-grid,.project-grid{grid-template-columns:1fr}
-.hero{min-height:540px}
-section{padding:60px 0}
-.about-image{height:280px}
-}
-</style>
+```html
+  </style>
 </head>
-
 <body>
+  <div class="topbar"><div class="container"><span>📍 Nairobi, Kenya · Serving Kenya & East Africa</span><span><a href="tel:+254719665697">0719 665 697</a> &nbsp;|&nbsp; <a href="tel:+254110640579">0110 640 579</a></span></div></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="KEMJONES home"><span class="brand-mark">KJ</span><span class="brand-name">KEM<em>JONES</em><small>INSTALLERS · DIGITAL SOLUTIONS</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#shop">Shop equipment</a><a href="#projects">Projects</a><a href="#advertise">Advertise</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-red nav-cta" href="#contact">Get a quote ↗</a>
+    </div>
+  </header>
 
-<header>
-<div class="container">
-<nav>
-<a href="#home" class="logo">KEM<span>JONES</span><small>INSTALLERS · DIGITAL SOLUTIONS</small></a>
-<button class="menu-btn" onclick="toggleMenu()">☰</button>
-<div class="nav-links" id="navLinks">
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#services">SERVICES</a>
-<a href="#projects">PROJECTS</a>
-<a href="#contact">CONTACT</a>
-</div>
-</nav>
-</div>
-</header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Security · Installation · Peace of mind</div>
+          <h1>Your security.<br><span>Our priority.</span></h1>
+          <p class="hero-copy">Professional security systems, technology equipment and expert installations for homes and businesses. We help you choose the right solution, install it properly and keep it working.</p>
+          <div class="hero-actions"><a class="btn btn-red" href="#contact">Request a quotation ↗</a><a class="btn btn-outline" href="#shop">Browse equipment</a></div>
+          <div class="hero-points"><span>Professional installation</span><span>Quality equipment</span><span>Technical support</span></div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=1100&q=85" alt="Modern CCTV security camera installation" fetchpriority="high">
+          <div class="hero-note"><strong>Supply · Install · Support</strong>One team for your technology needs.</div>
+        </div>
+      </div>
+    </section>
 
-<section class="hero" id="home">
-<div class="container">
-<div class="hero-content">
-<span class="tag">SECURITY · INSTALLATION · PEACE OF MIND</span>
-<h1>Your Security.<br><span>Our Priority.</span></h1>
-<p>Professional CCTV, access control, electric fencing, solar installation and digital security solutions. Protecting your home and business with reliable technology.</p>
-<a href="#services" class="btn">OUR SERVICES</a>
-<a href="#contact" class="btn">CONTACT US</a>
-</div>
-</div>
-</section>
+    <div class="trust-strip"><div class="container trust-grid">
+      <div class="trust-item"><span class="trust-icon">🛡️</span><div><strong>Security focused</strong><small>Solutions for peace of mind</small></div></div>
+      <div class="trust-item"><span class="trust-icon">🧰</span><div><strong>Skilled installation</strong><small>Professional workmanship</small></div></div>
+      <div class="trust-item"><span class="trust-icon">⚙️</span><div><strong>Quality equipment</strong><small>Options for your requirements</small></div></div>
+      <div class="trust-item"><span class="trust-icon">🤝</span><div><strong>Customer support</strong><small>Help before and after setup</small></div></div>
+    </div></div>
 
-<section id="about">
-<div class="container about-grid">
-<div class="about-image"></div>
-<div class="about">
-<span class="tag">WHO WE ARE</span>
-<h2>Smart Installations,<br><span>A Safer Tomorrow.</span></h2>
-<p>KEMJONES Installers – Digital Solutions provides professional security and installation solutions for residential and commercial clients.</p>
-<p>Our goal is to deliver quality products, reliable workmanship and affordable services.</p>
-<ul class="check">
-<li>Professional installation team</li>
-<li>Quality products and services</li>
-<li>Affordable pricing</li>
-<li>Reliable technical support</li>
-<li>Customised security solutions</li>
-</ul>
-<a href="#contact" class="btn">WORK WITH US</a>
-</div>
-</div>
-</section>
-
-<section class="services" id="services">
-<div class="container">
-<div class="section-title">
-<span>WHAT WE DO</span>
-<h2>Our Professional Services</h2>
-<p>Complete security and installation solutions under one roof.</p>
-</div>
-<div class="service-grid">
-<div class="service-card"><div class="service-icon">📹</div><h3>CCTV Systems</h3><p>Supply, installation and configuration of CCTV surveillance systems.</p></div>
-<div class="service-card"><div class="service-icon">🔐</div><h3>Access Control</h3><p>Modern access control for homes, offices and businesses.</p></div>
-<div class="service-card"><div class="service-icon">🚨</div><h3>Electric Fencing</h3><p>Professional electric fence installation and security solutions.</p></div>
-<div class="service-card"><div class="service-icon">🚪</div><h3>Automated Gates</h3><p>Automatic gate installation for convenience and security.</p></div>
-<div class="service-card"><div class="service-icon">☀️</div><h3>Solar Installation</h3><p>Solar power and installation solutions.</p></div>
-<div class="service-card"><div class="service-icon">📡</div><h3>Network & Power</h3><p>Network connectivity and power installation solutions.</p></div>
-<div class="service-card"><div class="service-icon">🎥</div><h3>Smart Hybrid Cameras</h3><p>Smart camera solutions for property monitoring.</p></div>
-<div class="service-card"><div class="service-icon">🔊</div><h3>Video & Audio</h3><p>Professional audio and video equipment installation.</p></div>
-<div class="service-card"><div class="service-icon">🛠️</div><h3>Maintenance & Support</h3><p>Maintenance, repairs and technical support.</p></div>
-</div>
-</div>
-</section>
-
-<section id="projects">
-<div class="container">
-<div class="section-title">
-<span>OUR WORK</span>
-<h2>Projects & Expertise</h2>
-<p>Explore the solutions we provide.</p>
-</div>
-<div class="project-grid">
-<div class="project" style="background-image:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85')"><h3>Solar Installation</h3></div>
-<div class="project" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85')"><h3>Automated Gates</h3></div>
-<div class="project" style="background-image:url('https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=900&q=85')"><h3>Security Systems</h3></div>
-<div class="project" style="background-image:url('https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=900&q=85')"><h3>CCTV Installation</h3></div>
-</div>
-</div>
-</section>
-
-<section class="why">
-<div class="container">
-<div class="section-title">
-<span>WHY KEMJONES</span>
-<h2>Why Choose Us?</h2>
-<p style="color:#aaa">Professional service. Reliable solutions. Peace of mind.</p>
-</div>
-<div class="why-grid">
-<div class="why-card"><span>✓</span><h3>Experienced Team</h3><p>Professional installation and security expertise.</p></div>
-<div class="why-card"><span>★</span><h3>Quality Products</h3><p>Quality products and dependable solutions.</p></div>
-<div class="why-card"><span>₦</span><h3>Competitive Pricing</h3><p>Affordable solutions for different budgets.</p></div>
-<div class="why-card"><span>⏱</span><h3>Timely Delivery</h3><p>Commitment to timely project delivery.</p></div>
-<div class="why-card"><span>🛠</span><h3>Technical Support</h3><p>Maintenance and support for installations.</p></div>
-<div class="why-card"><span>✓</span><h3>Custom Solutions</h3><p>Solutions for residential and commercial clients.</p></div>
-</div>
-</div>
-</section>
-
-<section class="coverage">
-<div class="container">
-<h2>Our Coverage</h2>
-<p>Based in Nairobi, Kenya. Serving Kericho and clients across East Africa.</p>
-<a href="#contact" class="btn" style="background:#111">CONTACT OUR TEAM</a>
-</div>
-</section>
-
-<section id="contact">
-<div class="container">
-<div class="section-title">
-<span>LET'S GET STARTED</span>
-<h2>Get In Touch Today!</h2>
-<p>Talk to us about your security and installation needs.</p>
-</div>
-<div class="contact-grid">
-<div class="contact-info">
-<h2>Let's Talk About Your Security.</h2>
-<p>Contact KEMJONES for enquiries, quotations and technical support.</p>
-<div class="contact-item"><strong>☎ Call Us</strong><small>0719 665 697 / 0110 640 579</small></div>
-<div class="contact-item"><strong>✉ Email Us</strong><small>kemjonesinstallers@gmail.com</small></div>
-<div class="contact-item"><strong>📍 Location</strong><small>Nairobi, Kenya</small></div>
-<a class="btn" href="https://wa.me/254719665697">CHAT ON WHATSAPP</a>
-</div>
-
-<form class="contact-form" onsubmit="sendMessage(event)">
-<h3>Send Us An Enquiry</h3>
-<input id="name" type="text" placeholder="Your Full Name" required>
-<input id="phone" type="tel" placeholder="Your Phone Number" required>
-<input id="email" type="email" placeholder="Your Email Address">
-<select id="service" required>
-<option value="">Select a Service</option>
-<option>CCTV Installation</option>
-<option>Access Control</option>
-<option>Electric Fencing</option>
-<option>Automated Gates</option>
-<option>Solar Installation</option>
-<option>Network & Power</option>
-<option>Video & Audio</option>
-<option>Maintenance & Support</option>
-<option>Other Enquiry</option>
-</select>
-<textarea id="message" placeholder="Tell us about your project..." required></textarea>
-<button class="btn" type="submit">SEND ENQUIRY VIA WHATSAPP →</button>
-</form>
-</div>
-</div>
-</section>
-
-<footer>
-<div class="container">
-<div class="footer-content">
-<div><div class="logo" style="color:white">KEM<span>JONES</span><small style="color:#aaa">INSTALLERS · DIGITAL SOLUTIONS</small></div><p>Smart Installations, A Safer Tomorrow.</p><p>Your Security. Our Priority.</p></div>
-<div><h3>Quick Links</h3><p><a href="#home">Home</a></p><p><a href="#about">About</a></p><p><a href="#services">Services</a></p><p><a href="#projects">Projects</a></p></div>
-<div><h3>Contact</h3><p>0719 665 697</p><p>0110 640 579</p><p>kemjonesinstallers@gmail.com</p><p>Nairobi, Kenya</p></div>
-</div>
-<div class="copyright">© <span id="year"></span> KEMJONES Installers – Digital Solutions. All Rights Reserved.</div>
-</div>
-</footer>
-
-<a class="whatsapp" href="https://wa.me/254719665697" target="_blank" rel="noopener">☏</a>
-
-<script>
-function toggleMenu(){
-document.getElementById('navLinks').classList.toggle('active');
-}
-
-document.querySelectorAll('.nav-links a').forEach(link=>{
-link.addEventListener('click',()=>{
-document.getElementById('navLinks').classList.remove('active');
-});
-});
-
-function sendMessage(event){
-event.preventDefault();
-const name=document.getElementById('name').value;
-const phone=document.getElementById('phone').value;
-const email=document.getElementById('email').value;
-const service=document.getElementById('service').value;
-const message=document.getElementById('message').value;
-
-const text=`Hello KEMJONES Installers!
-Name: ${name}
-Phone: ${phone}
-Email: ${email}
-Service: ${service}
-Project details: ${message}`;
-
-window.open('https://wa.me/254719665697?text='+encodeURIComponent(text),'_blank');
-}
-
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
-
-</body>
-</html>
+    <section id="about"><div class="container about-grid">
+      <div class="about-photo"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85" alt="Technician working on a technology installation" loading="lazy"><div class="about-badge"><b>KEMJONES</b>Smart installations, a safer tomorrow.</div></div>
+      <div class="about-copy"><div class="section-kicker">Who we are</div><h2>Smart installations.<br><span style="color:var(--red)">A safer tomorrow.</span></h2>
+        <p>KEMJONES Installers – Digital Solutions provides security and technology equipment, installation, configuration and support for residential and commercial clients.</p>
+        <p>Our aim is to deliver reliable workmanship, quality products and practical solutions suited to each customer's needs.</p>
+        <div class="checks"><span><i>✓</i> Professional installation team</span><span><i>✓</i> Quality products</span><span><i>✓</i> Competitive quotations</span><span><i>✓</i> Technical support</span><span><i>✓</i> Customised solutions</span><span><i>✓</i> Home & business projects</span></div>
+        <a class="btn btn-red" href="#contact">Work with us ↗</a>
+      </div>
+    </div></section>
